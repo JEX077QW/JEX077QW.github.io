@@ -10,17 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch page parts
+      - name: Fetch final page
         run: |
-          curl -fsSL --retry 3 https://dpaste.com/GZ6VJ6D94.txt -o /tmp/page1
-          sleep 3
-          curl -fsSL --retry 3 https://dpaste.com/FYR4W862A.txt -o /tmp/page2
-          cat /tmp/page1 /tmp/page2 > listening.html
-          python3 -c "s=open('listening.html',encoding='utf-8').read(); assert '<section class=\"passage\"' in s and 'AudioContext' in s and len(s)>1500000; print('valid', len(s))"
-      - name: Commit built page
+          curl -fsSL --retry 3 https://dpaste.com/9JTCD5KJZ.txt -o listening.html
+          python3 -c "s=open('listening.html',encoding='utf-8').read(); assert 'section class=\"passage\"' in s and 'WORD_INDEX' in s and 'BIN_URL' in s and len(s)>150000; print('valid', len(s))"
+      - name: Commit page
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add listening.html
-          git commit -m "Build standalone listening page"
+          git commit -m "Deploy instant blob audio page"
           git push
