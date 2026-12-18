@@ -91,6 +91,8 @@
   .w:hover{background:#E5F0FD;color:#123A70}
   .w:focus-visible{outline:2px solid rgba(75,127,209,.45);outline-offset:1px}
   .w.playing{background:linear-gradient(135deg,#2F5597,#4B7FD1);color:#fff;box-shadow:0 2px 7px rgba(47,85,151,.28)}
+  .cn-block{transition:background .16s,box-shadow .16s,outline-color .16s,border-left-color .16s}
+  .cn-block.cn-playing{background:linear-gradient(90deg,#E7F1FF,#F8FBFF);border-left-color:#2F5597;border-radius:10px;outline:2.5px solid #2F5597;outline-offset:3px;box-shadow:0 4px 14px rgba(47,85,151,.16)}
   .foot{text-align:center;color:#8898AC;font-size:11px;line-height:1.8;padding:10px 8px 8px}
   .player{
     position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;
@@ -268,7 +270,7 @@ var BIN_URL = "https://media.doubao.com/space/api/box/stream/download/all_by_mou
     else if(binFailed){ label.textContent='点一下任意英文单词'; wordEl.textContent='立即朗读'; }
     else { label.textContent='语音加载中…'; wordEl.textContent='请稍候'; }
   }
-  function clearActive(){ if(activeBtn){ activeBtn.classList.remove('playing'); activeBtn=null; } }
+  function clearActive(){ if(activeBtn){ activeBtn.classList.remove('playing'); activeBtn=null; } var cns=document.querySelectorAll('.cn-block.cn-playing'); for(var ci=0;ci<cns.length;ci++) cns[ci].classList.remove('cn-playing'); }
   function finish(mySeq){
     if(mySeq!==seq) return;
     clearActive(); idle();
@@ -335,7 +337,7 @@ var BIN_URL = "https://media.doubao.com/space/api/box/stream/download/all_by_mou
     var word=btn.getAttribute('data-w'); if(!word) return;
     var key=word.toLowerCase();
     var mySeq=++seq;
-    clearActive(); activeBtn=btn; btn.classList.add('playing'); player.classList.add('speaking');
+    clearActive(); activeBtn=btn; btn.classList.add('playing'); player.classList.add('speaking'); var pair=btn.closest?btn.closest('.pair'):null; var cn=pair?pair.querySelector('.cn-block'):null; if(cn) cn.classList.add('cn-playing');
     label.textContent=rate<1?'正在慢速朗读':'正在朗读'; wordEl.textContent=word;
     if(buffer){ playBlob(key,word,mySeq); }
     else if(binFailed){ playRemote(key,word,mySeq); }
