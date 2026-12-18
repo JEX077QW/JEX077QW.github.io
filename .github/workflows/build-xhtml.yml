@@ -1,0 +1,32 @@
+name: Build XHTML mirror
+on:
+  push:
+    paths:
+      - .github/workflows/build-xhtml.yml
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert page to valid XHTML
+        run: |
+          pip install -q lxml
+          python3 - <<'EOF'
+          from lxml import html
+          s=open('listening.html',encoding='utf-8').read()
+          doc=html.fromstring(s)
+          out=html.tostring(doc,encoding='unicode',method='xml')
+          out=out.replace('<html lang="zh-CN">','<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">',1)
+          assert 'xmlns="http://www.w3.org/1999/xhtml"' in out[:200]
+          open('listening.xhtml','w',encoding='utf-8').write('<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'+out)
+          print('xhtml', len(out))
+          EOF
+      - name: Commit XHTML
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add listening.xhtml
+          git commit -m "Build XHTML mirror"
+          git push
