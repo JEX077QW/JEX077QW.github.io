@@ -12,12 +12,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch final page
         run: |
-          curl -fsSL --retry 3 https://dpaste.com/CG63KTMX9.txt -o listening.html
-          python3 -c "s=open('listening.html',encoding='utf-8').read(); assert 'section class=\"passage\"' in s and 'WORD_INDEX' in s and 'cn-playing' in s and len(s)>150000; print('valid', len(s))"
+          curl -fsSL --retry 3 https://dpaste.com/CPDJYQA8M.txt -o listening.html
+          python3 -c "s=open('listening.html',encoding='utf-8').read(); assert 'section class=\"passage\"' in s and 'WORD_INDEX' in s and 'cn-hit' in s and 'glossChip' in s and len(s)>150000; print('valid', len(s))"
       - name: Commit page
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add listening.html
-          git commit -m "Highlight Chinese translation when tapping a word"
+          git commit -m "Highlight only tapped word Chinese translation"
           git push
